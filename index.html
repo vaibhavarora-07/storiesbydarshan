@@ -106,7 +106,7 @@
 <!-- ═══ HERO ═══ -->
 <section id="hero">
   <video autoplay muted loop playsinline class="hero-bg-video">
-    <source src="https://pub-71d09f609ea342348bc6b50ce52858e9.r2.dev/hero%20section.mp4" type="video/mp4"/>
+    <source src="https://pub-0b3369cd34b34a2c973788247a191921.r2.dev/hero%20section.mp4" type="video/mp4"/>
   </video>
   <div class="hero-bg-glow"></div>
   <div class="hero-bg-glow2"></div>
@@ -144,22 +144,22 @@
 </section>
 
 <!-- ═══ MARQUEE ═══ -->
-<div id="marquee-strip">
-  <div class="marquee-track">
-    <div class="marquee-item"><span class="star">✦</span>24–72H Turnaround</div>
-    <div class="marquee-item"><span class="star">✦</span>Platform-Native Pacing</div>
-    <div class="marquee-item"><span class="star">✦</span>Story-First Editing</div>
-    <div class="marquee-item"><span class="star">✦</span>Cinematic Colour Grading</div>
-    <div class="marquee-item"><span class="star">✦</span>Commercial Brand Films</div>
-    <div class="marquee-item"><span class="star">✦</span>Visual Storytelling</div>
-    <div class="marquee-item"><span class="star">✦</span>Content Repurposing</div>
-    <div class="marquee-item"><span class="star">✦</span>Personal Brand Films</div>
-    <div class="marquee-item"><span class="star">✦</span>Commercial Editing</div>
-    <!-- <div class="marquee-item"><span class="star">✦</span>Zara India</div>
-    <div class="marquee-item"><span class="star">✦</span>TechCorp</div>
-    <div class="marquee-item"><span class="star">✦</span>Luxe Resort</div>
-    <div class="marquee-item"><span class="star">✦</span>Craft Brewery</div>
-    <div class="marquee-item"><span class="star">✦</span>Café Noir</div> -->
+<div class="footer-marquee-wrap">
+  <div class="footer-marquee-track" id="footerMarquee">
+    <div class="marquee-group">
+      <span>Commercial Brand Films</span><span class="dot">✦</span>
+      <span>Cinematic Colour Grading</span><span class="dot dot-alt">✦</span>
+      <span>Story-First Editing</span><span class="dot">✦</span>
+      <span>Platform-Native Pacing</span><span class="dot dot-alt">✦</span>
+      <span>24–72H Turnaround</span><span class="dot">✦</span>
+    </div>
+    <div class="marquee-group" aria-hidden="true">
+      <span>Commercial Brand Films</span><span class="dot">✦</span>
+      <span>Cinematic Colour Grading</span><span class="dot dot-alt">✦</span>
+      <span>Story-First Editing</span><span class="dot">✦</span>
+      <span>Platform-Native Pacing</span><span class="dot dot-alt">✦</span>
+      <span>24–72H Turnaround</span><span class="dot">✦</span>
+    </div>
   </div>
 </div>
 
@@ -187,6 +187,8 @@
     </div>
   </div>
 </section>
+
+
 
 <!-- ═══ PROCESS ═══ -->
 <section id="process" class="section">
@@ -1191,23 +1193,23 @@
         <ul>
 
           <li>
-            <a href="#work">Work</a>
+            <a href="#" onclick="navigateTo('work'); return false;" class="btn-solid">Work</a>
           </li>
 
           <li>
-            <a href="#about">About</a>
+            <a href="#" onclick="navigateTo('about'); return false;" class="btn-solid">About</a>
           </li>
 
           <li>
-            <a href="#services">Services</a>
+            <a href="#" onclick="navigateTo('about'); return false;" class="btn-solid">Services</a>
           </li>
 
           <li>
-            <a href="#process">Process</a>
+            <a href="#" onclick="navigateTo('work'); return false;" class="btn-solid">Process</a>
           </li>
 
           <li>
-            <a href="#contact">Contact</a>
+            <a href="#" onclick="navigateTo('about'); return false;" class="btn-solid">Contact</a>
           </li>
 
         </ul>
@@ -1303,7 +1305,7 @@
           <!-- INSTAGRAM -->
 
           <a
-            href="#"
+            href="https://www.instagram.com/storiesby_darshan"
             class="sbd-footer-social-icon"
             aria-label="Instagram"
           >
@@ -1316,38 +1318,11 @@
 
           </a>
 
-
-          <!-- YOUTUBE -->
-
-          <a
-            href="#"
-            class="sbd-footer-social-icon"
-            aria-label="YouTube"
-          >
-
-            <svg viewBox="0 0 24 24">
-
-              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-
+          <a href="https://wa.me/918619219671" class="sbd-footer-social-icon" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 2a10 10 0 00-8.5 15.2L2 22l4.9-1.5A10 10 0 1012 2z"/>
+              <path d="M8.5 8.5c.3-.7.6-.7.9-.7h.6c.2 0 .4 0 .6.5s.7 1.7.7 1.8.1.3 0 .5-.2.3-.4.5-.4.4-.5.6-.3.4-.1.7c.2.3.9 1.4 1.9 2.3 1.3 1.1 2.4 1.5 2.7 1.6s.5.1.7-.1.8-.9 1-1.2.4-.2.7-.1 1.8.8 2.1 1 .5.3.6.4c0 .2 0 1-.4 1.9s-2 1.7-2.8 1.7-2.1-.3-4.8-1.9c-3.3-2-5.3-5.6-5.5-5.9s-1.5-2-1.5-3.8c0-1.8 1-2.7 1.3-3z"/>
             </svg>
-
-          </a>
-
-
-          <!-- X / TWITTER -->
-
-          <a
-            href="#"
-            class="sbd-footer-social-icon"
-            aria-label="X"
-          >
-
-            <svg viewBox="0 0 24 24">
-
-              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-
-            </svg>
-
           </a>
 
         </div>
@@ -1493,7 +1468,7 @@
       <div class="comm-hero__ctas">
         <a href="#comm-grid" class="ch-btn-primary">View Our Work</a>
         <a
-          href="https://pub-71d09f609ea342348bc6b50ce52858e9.r2.dev/Commercial-video-01.mp4"
+          href="https://pub-0b3369cd34b34a2c973788247a191921.r2.dev/Showreel.mp4"
           class="ch-btn-ghost"
           target="_blank"
         >
@@ -1591,14 +1566,6 @@
  
   <div class="comm-grid-header">
     <h2 class="comm-grid-title">SELECTED WORK</h2>
-    <a 
-      href="https://drive.google.com/drive/folders/1Jz6xAjm7ruP-M0l_qMKJsZnTZK6yHusG?usp=drive_link" 
-      class="comm-grid-more" 
-      target="_blank" 
-      rel="noopener noreferrer"
-    >
-      View All Projects →
-    </a>
   </div>
  
   <span class="section-label reveal">Commercial Work</span>
@@ -1726,7 +1693,18 @@
           </div>
       </div>
 
-    
+  <div class="comm-grid-footer">
+    <a 
+      href="https://drive.google.com/drive/folders/1Jz6xAjm7ruP-M0l_qMKJsZnTZK6yHusG?usp=drive_link" 
+      class="comm-grid-more" 
+      target="_blank" 
+      rel="noopener noreferrer"
+    >
+      <span>GOOGLE DRIVE</span>
+      <span class="arrow">→</span>
+    </a>
+  </div>
+
   </section>
 
 
@@ -2748,7 +2726,7 @@
           <!-- INSTAGRAM -->
 
           <a
-            href="#"
+            href="https://www.instagram.com/storiesby_darshan"
             class="sbd-footer-social-icon"
             aria-label="Instagram"
           >
@@ -2761,38 +2739,11 @@
 
           </a>
 
-
-          <!-- YOUTUBE -->
-
-          <a
-            href="#"
-            class="sbd-footer-social-icon"
-            aria-label="YouTube"
-          >
-
-            <svg viewBox="0 0 24 24">
-
-              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-
+          <a href="https://wa.me/918619219671" class="sbd-footer-social-icon" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 2a10 10 0 00-8.5 15.2L2 22l4.9-1.5A10 10 0 1012 2z"/>
+              <path d="M8.5 8.5c.3-.7.6-.7.9-.7h.6c.2 0 .4 0 .6.5s.7 1.7.7 1.8.1.3 0 .5-.2.3-.4.5-.4.4-.5.6-.3.4-.1.7c.2.3.9 1.4 1.9 2.3 1.3 1.1 2.4 1.5 2.7 1.6s.5.1.7-.1.8-.9 1-1.2.4-.2.7-.1 1.8.8 2.1 1 .5.3.6.4c0 .2 0 1-.4 1.9s-2 1.7-2.8 1.7-2.1-.3-4.8-1.9c-3.3-2-5.3-5.6-5.5-5.9s-1.5-2-1.5-3.8c0-1.8 1-2.7 1.3-3z"/>
             </svg>
-
-          </a>
-
-
-          <!-- X / TWITTER -->
-
-          <a
-            href="#"
-            class="sbd-footer-social-icon"
-            aria-label="X"
-          >
-
-            <svg viewBox="0 0 24 24">
-
-              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-
-            </svg>
-
           </a>
 
         </div>
@@ -4197,7 +4148,7 @@
           <!-- INSTAGRAM -->
 
           <a
-            href="#"
+            href="https://www.instagram.com/storiesby_darshan"
             class="sbd-footer-social-icon"
             aria-label="Instagram"
           >
@@ -4210,38 +4161,11 @@
 
           </a>
 
-
-          <!-- YOUTUBE -->
-
-          <a
-            href="#"
-            class="sbd-footer-social-icon"
-            aria-label="YouTube"
-          >
-
-            <svg viewBox="0 0 24 24">
-
-              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-
+          <a href="https://wa.me/918619219671" class="sbd-footer-social-icon" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 2a10 10 0 00-8.5 15.2L2 22l4.9-1.5A10 10 0 1012 2z"/>
+              <path d="M8.5 8.5c.3-.7.6-.7.9-.7h.6c.2 0 .4 0 .6.5s.7 1.7.7 1.8.1.3 0 .5-.2.3-.4.5-.4.4-.5.6-.3.4-.1.7c.2.3.9 1.4 1.9 2.3 1.3 1.1 2.4 1.5 2.7 1.6s.5.1.7-.1.8-.9 1-1.2.4-.2.7-.1 1.8.8 2.1 1 .5.3.6.4c0 .2 0 1-.4 1.9s-2 1.7-2.8 1.7-2.1-.3-4.8-1.9c-3.3-2-5.3-5.6-5.5-5.9s-1.5-2-1.5-3.8c0-1.8 1-2.7 1.3-3z"/>
             </svg>
-
-          </a>
-
-
-          <!-- X / TWITTER -->
-
-          <a
-            href="#"
-            class="sbd-footer-social-icon"
-            aria-label="X"
-          >
-
-            <svg viewBox="0 0 24 24">
-
-              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-
-            </svg>
-
           </a>
 
         </div>
@@ -5098,7 +5022,7 @@
           <!-- INSTAGRAM -->
 
           <a
-            href="#"
+            href="https://www.instagram.com/storiesby_darshan"
             class="sbd-footer-social-icon"
             aria-label="Instagram"
           >
@@ -5111,38 +5035,11 @@
 
           </a>
 
-
-          <!-- YOUTUBE -->
-
-          <a
-            href="#"
-            class="sbd-footer-social-icon"
-            aria-label="YouTube"
-          >
-
-            <svg viewBox="0 0 24 24">
-
-              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-
+          <a href="https://wa.me/918619219671" class="sbd-footer-social-icon" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 2a10 10 0 00-8.5 15.2L2 22l4.9-1.5A10 10 0 1012 2z"/>
+              <path d="M8.5 8.5c.3-.7.6-.7.9-.7h.6c.2 0 .4 0 .6.5s.7 1.7.7 1.8.1.3 0 .5-.2.3-.4.5-.4.4-.5.6-.3.4-.1.7c.2.3.9 1.4 1.9 2.3 1.3 1.1 2.4 1.5 2.7 1.6s.5.1.7-.1.8-.9 1-1.2.4-.2.7-.1 1.8.8 2.1 1 .5.3.6.4c0 .2 0 1-.4 1.9s-2 1.7-2.8 1.7-2.1-.3-4.8-1.9c-3.3-2-5.3-5.6-5.5-5.9s-1.5-2-1.5-3.8c0-1.8 1-2.7 1.3-3z"/>
             </svg>
-
-          </a>
-
-
-          <!-- X / TWITTER -->
-
-          <a
-            href="#"
-            class="sbd-footer-social-icon"
-            aria-label="X"
-          >
-
-            <svg viewBox="0 0 24 24">
-
-              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-
-            </svg>
-
           </a>
 
         </div>

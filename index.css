@@ -267,8 +267,8 @@ html{scroll-behavior:smooth;}
   color: var(--gold);
 }
 
-/* ── HERO ── */
-#hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:6rem clamp(1.5rem,6vw,5rem) 2rem;overflow:hidden;}
+/* ── HERO ── (PADDING CHANGED) */
+#hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:6rem clamp(1.5rem,6vw,5rem) 0.5rem;overflow:hidden;}
 
 /* NEW CSS TO CONTROL BACKGROUND MOVEMENT */
 .hero-bg-video {
@@ -609,7 +609,7 @@ body {
 .why-feature:first-child{padding-top:0;}
 .why-icon{flex-shrink:0;width:46px;height:46px;border-radius:10px;background:var(--gold-soft);display:flex;align-items:center;justify-content:center;color:var(--white);}
 .why-icon svg{width:22px;height:22px;}
-.why-feature-title{font-family:var(--font-display);font-size:1.2rem;font-weight:700;margin-bottom:.4rem;}
+.why-feature-title{font-family:var(--font-serif);font-size:1.35rem;font-weight:700;margin-bottom:.4rem;}
 .why-feature-desc{font-size:.88rem;font-weight:300;color:var(--muted);line-height:1.7;}
 
 /* ── PROCESS ── */
@@ -1257,6 +1257,60 @@ body {
   flex-wrap: wrap;
   gap: 1rem;
 }
+
+
+/* Container positioned to push content to the far right */
+.comm-grid-footer {
+  grid-column: 1 / -1 !important; /* Spans across all grid columns */
+  width: 100% !important;
+  display: flex !important;
+  justify-content: flex-end !important; /* Pushes button to far right */
+  box-sizing: border-box;
+  padding: 0 clamp(1.5rem, 4vw, 60px);
+  margin-top: 2rem;
+  margin-bottom: 20px;
+}
+
+/* Google Drive Styled Box Button */
+#page-commercial .comm-grid-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 2.25rem;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px; /* Rounded box corners */
+  color: #ffffff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+  margin-left: auto;
+}
+
+/* Hover & Interactive State */
+#page-commercial .comm-grid-more:hover {
+  background-color: #cf1134; /* Signature red highlight on hover */
+  border-color: #cf1134;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(207, 17, 52, 0.35);
+}
+
+#page-commercial .comm-grid-more .arrow {
+  transition: transform 0.3s ease;
+}
+
+#page-commercial .comm-grid-more:hover .arrow {
+  transform: translateX(4px);
+}
+
+
+
 #page-commercial .comm-grid-title {
   font-family: var(--f-display);
   font-size: clamp(2rem, 4vw, 3.2rem);
@@ -2845,9 +2899,8 @@ footer.site-footer {
 
 /* Marquee */
 .footer-marquee-wrap {
-  position: absolute;
-  top: 3rem;
-  left: 0;
+  position: relative; /* Changed from absolute to relative */
+  top: 0;             /* Changed from 3rem to 0 */
   width: 100%;
   overflow: hidden;
   border-top: 1px solid rgba(229, 9, 20, 0.2);
@@ -2855,11 +2908,10 @@ footer.site-footer {
   background: rgba(10, 10, 10, 0.6);
   backdrop-filter: blur(10px);
   padding: 1rem 0;
-  z-index: 10;
-  transform: rotate(-2deg) scale(1.1);
+  z-index: 2;         /* Reduced z-index */
+  /* Remove transform: rotate(-2deg) scale(1.1) unless you specifically want the tilted angle in the footer */
   box-shadow: 0 20px 40px rgba(0,0,0,0.5);
 }
-
 .footer-marquee-track {
   display: flex;
   width: max-content;
