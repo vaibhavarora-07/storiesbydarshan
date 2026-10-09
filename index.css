@@ -2028,16 +2028,17 @@ body {
   .about-portrait {
     position:relative;
     width:100%;
-    max-width:420px;
+    max-width:540px;
+    margin: 0 auto;
   }
-  .about-portrait-img {
-    width:100%;
-    aspect-ratio:4/5;
-    object-fit:cover;
-    object-position:center top;
-    display:block;
-    filter:grayscale(8%);
-  }
+.about-portrait-img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  filter: grayscale(8%);
+}
   .about-portrait-frame {
     position:absolute;
     inset:14px -14px -14px 14px;
