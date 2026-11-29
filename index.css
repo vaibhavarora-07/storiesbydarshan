@@ -3116,4 +3116,39 @@ footer.site-footer {
   .footer-giant-bg-text { font-size: 26vw; }
   .footer-bottom-bar { justify-content: center; text-align: center; }
 }
+
+/* ═══════════════════════════════════════════════
+   SPLIT-TEXT + SCROLL ANIMATION SYSTEM
+═══════════════════════════════════════════════ */
+
+/* Outer clip wrapper — one per word */
+.st-word-wrap {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  line-height: inherit;
+}
+
+/* The sliding word chip — GSAP sets initial y: 105% */
+.st-word {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* Heading container: clip is per-word-wrap, not on the heading itself */
+.anim-heading {
+  overflow: visible;
+}
+
+/* CSS fallback for .reveal when GSAP hasn't run yet */
+.reveal { opacity: 0; transform: translateY(28px); }
+.reveal.visible { opacity: 1; transform: none; }
+
+/* Reduced motion — show everything immediately */
+@media (prefers-reduced-motion: reduce) {
+  .st-word { transform: none !important; }
+  .anim-fade,
+  .anim-stagger > *,
+  .reveal { opacity: 1 !important; transform: none !important; }
+}
 /* </style> */

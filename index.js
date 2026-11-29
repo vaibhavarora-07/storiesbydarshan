@@ -26,11 +26,23 @@ function revealHero() {
     startSlideshow();
     return;
   }
-  gsap.to('#heroTitle', { opacity:1, y:0, duration:1.1, ease:'power3.out', delay:0.1 });
-  gsap.to('#heroLine',  { width:'56px', duration:0.8, ease:'power2.out', delay:0.6 });
-  gsap.to('#heroSub',   { opacity:1, duration:0.8, ease:'power2.out', delay:0.9 });
+  /* Make hero container visible immediately — words will animate via split-text */
+  const heroTitleEl = document.querySelector('.hero-title');
+  if (heroTitleEl) gsap.set(heroTitleEl, { opacity: 1 });
+
+  /* Hero line */
+  gsap.to('#heroLine', { width:'56px', duration:0.9, ease:'power2.out', delay:0.4 });
+
+  /* Hero sub — fade up */
+  const heroSubEl = document.querySelector('.hero-sub');
+  if (heroSubEl) {
+    gsap.set(heroSubEl, { opacity: 0, y: 24 });
+    gsap.to(heroSubEl, { opacity: 1, y: 0, duration: 1.1, ease: 'power3.out', delay: 0.85 });
+  }
+
   startSlideshow();
-  initScrollAnimations();
+  /* 0.2s delay on hero heading words so they visibly animate as page appears */
+  initScrollAnimations(0.2);
 }
 
 function runPreloader() {
@@ -163,18 +175,24 @@ function navigateTo(page) {
   if (typeof gtag !== 'undefined') gtag('event','page_view',{page_path:'/'+page});
   const outEl = document.getElementById('page-' + currentPage);
   const inEl  = document.getElementById('page-' + page);
+  const leavingPage = currentPage;
   gsap.to(outEl, { opacity:0, duration:0.3, onComplete: () => {
     outEl.classList.remove('active');
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
+
+    /* Reset ALL animations on the page we're leaving so they replay next visit */
+    resetPageAnimations(leavingPage);
+
     inEl.classList.add('active');
     inEl.style.opacity = 0;
     gsap.to(inEl, { opacity:1, duration:0.4, ease:'power2.out' });
     currentPage = page;
     updateNavLinks(page);
     setNavStyle(darkBgPages.includes(page));
-    ScrollTrigger.refresh();
-    initScrollAnimations();
+    if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+    /* Small delay so the page is fully visible before observers fire */
+    setTimeout(() => initScrollAnimations(), 50);
   }});
 }
 
@@ -184,35 +202,281 @@ function updateNavLinks(page) {
   });
 }
 
-/* ─── SCROLL ANIMATIONS ─── */
-function initScrollAnimations() {
-  document.querySelectorAll('.reveal').forEach(el => {
-    if (el._scrollTrigger) return;
-    el._scrollTrigger = true;
-    gsap.fromTo(el,
-      { opacity:0, y:28 },
-      { opacity:1, y:0, duration:0.85, ease:'power3.out',
-        scrollTrigger:{ trigger:el, start:'top 90%', toggleActions:'play none none none' }
+/* ═══════════════════════════════════════════════════
+   SPLIT TEXT WORD-REVEAL ANIMATION SYSTEM
+   ─ Each word slides up from behind a clip mask.
+   ─ Uses IntersectionObserver (works on SPA hidden pages).
+   ─ Handles TEXT_NODE, BR, EM, SPAN, any inline child.
+   ─ Preserves display:block on EM/SPAN by wrapping the
+     whole element, not its words, when it's block-level.
+═══════════════════════════════════════════════════ */
+
+/* Build a single word chip: outer (overflow:hidden) + inner (.st-word) */
+function _makeWordChip(tag, text, extraStyle) {
+  const outer = document.createElement('span');
+  outer.className = 'st-word-wrap';
+  const inner = document.createElement(tag || 'span');
+  inner.className = 'st-word';
+  if (extraStyle) inner.style.cssText = extraStyle;
+  inner.textContent = text;
+  outer.appendChild(inner);
+  return outer;
+}
+
+/* Split one element's direct children into animated word chips.
+   Inline children (EM, STRONG, SPAN without display:block) have
+   their words split individually.
+   Block-level children (EM/SPAN with display:block) are wrapped
+   whole as a single chip so their layout isn't destroyed. */
+function splitTextIntoWords(el) {
+  if (el._splitDone) return;
+  el._splitDone = true;
+
+  const frag = document.createDocumentFragment();
+
+  el.childNodes.forEach(node => {
+    if (node.nodeType === Node.TEXT_NODE) {
+      /* Plain text — split into individual word chips */
+      node.textContent.split(/(\s+)/).forEach(part => {
+        if (/^\s+$/.test(part)) {
+          frag.appendChild(document.createTextNode(part));
+        } else if (part) {
+          frag.appendChild(_makeWordChip('span', part, ''));
+        }
+      });
+
+    } else if (node.nodeName === 'BR') {
+      frag.appendChild(document.createElement('br'));
+
+    } else if (node.nodeType === Node.ELEMENT_NODE) {
+      /* For any element child, check computed display after a quick
+         clone-probe, or just check inline style/tag heuristics.
+         EM/SPAN with display:block (like .comm-approach__heading em)
+         → wrap the whole element as one chip preserving its tag. */
+      const tag = node.nodeName.toLowerCase();
+      const isBlock = node.style && node.style.display === 'block';
+
+      if (isBlock) {
+        /* Wrap the whole block element as one animated chip */
+        const outer = document.createElement('span');
+        outer.className = 'st-word-wrap';
+        outer.style.cssText = 'display:block;overflow:hidden;';
+        const inner = node.cloneNode(true);
+        inner.classList.add('st-word');
+        /* Remove any inline display that would break block layout */
+        outer.appendChild(inner);
+        frag.appendChild(outer);
+      } else {
+        /* Inline element (em, strong, span without block) — split words */
+        node.textContent.trim().split(/\s+/).forEach((word, i) => {
+          if (!word) return;
+          const outer = document.createElement('span');
+          outer.className = 'st-word-wrap';
+          const inner = document.createElement(tag);
+          inner.className = 'st-word';
+          /* Copy classes from original node */
+          if (node.className) {
+            node.classList.forEach(c => inner.classList.add(c));
+          }
+          inner.textContent = word;
+          outer.appendChild(inner);
+          frag.appendChild(outer);
+          /* Add space between words */
+          if (i < node.textContent.trim().split(/\s+/).length - 1) {
+            frag.appendChild(document.createTextNode(' '));
+          }
+        });
       }
-    );
+    }
   });
 
-  /* Counter animation */
-  document.querySelectorAll('.stat-num[data-target]').forEach(el => {
+  el.innerHTML = '';
+  el.appendChild(frag);
+}
+
+/* ─── ANIMATION OBSERVER REGISTRY ───────────────────────────────────────
+   We keep a list of every observer we create so that when a page is hidden
+   we can disconnect them all and re-register fresh ones when it shows again.
+   This makes EVERY scroll animation replay each time the user visits a page.
+──────────────────────────────────────────────────────────────────────── */
+const _animObservers = new Map(); // pageId → [IntersectionObserver, ...]
+
+function _registerObs(pageId, obs) {
+  if (!_animObservers.has(pageId)) _animObservers.set(pageId, []);
+  _animObservers.get(pageId).push(obs);
+}
+
+/* Disconnect & clear observers for a page, and reset all animated elements
+   back to their hidden start state so they re-animate on the next visit. */
+function resetPageAnimations(pageId) {
+  const obsList = _animObservers.get(pageId) || [];
+  obsList.forEach(obs => obs.disconnect());
+  _animObservers.delete(pageId);
+
+  const pageEl = document.getElementById('page-' + pageId);
+  if (!pageEl) return;
+
+  /* Reset split-text words back to hidden */
+  pageEl.querySelectorAll('.anim-heading').forEach(el => {
+    el._stInit = false;
+    const words = el.querySelectorAll('.st-word');
+    if (words.length) gsap.set(words, { y: '105%' });
+  });
+
+  /* Reset fade-up elements */
+  pageEl.querySelectorAll('.reveal:not(.anim-heading), .anim-fade').forEach(el => {
+    el._revealInit = false;
+    el._fadeInit = false;
+    gsap.set(el, { opacity: 0, y: 28 });
+  });
+
+  /* Reset stagger children */
+  pageEl.querySelectorAll('.anim-stagger').forEach(parent => {
+    parent._staggerInit = false;
+    gsap.set(Array.from(parent.children), { opacity: 0, y: 32 });
+  });
+}
+
+/* Animate a heading: each word clips up from behind overflow:hidden wrapper.
+   Split is done once (splitTextIntoWords guards with el._splitDone).
+   The observer is re-created every visit (el._stInit is cleared in reset). */
+function animateSplitText(el, pageId, extraDelay) {
+  splitTextIntoWords(el);
+  const words = el.querySelectorAll('.st-word');
+  if (!words.length) return;
+
+  /* Reset to hidden before observing */
+  gsap.set(words, { y: '105%' });
+
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      obs.unobserve(el);
+      gsap.to(words, {
+        y: '0%',
+        duration: 1.4,
+        ease: 'expo.out',
+        stagger: 0.09,
+        delay: extraDelay || 0
+      });
+    });
+  }, { threshold: 0.05 });
+
+  obs.observe(el);
+  if (pageId) _registerObs(pageId, obs);
+}
+
+/* Fade-up: opacity 0 + translateY → visible. Replays on every page visit. */
+function animateFadeUp(el, pageId, yAmt, dur, extraDelay) {
+  gsap.set(el, { opacity: 0, y: yAmt || 28 });
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      obs.unobserve(el);
+      gsap.to(el, {
+        opacity: 1, y: 0,
+        duration: dur || 1.0,
+        ease: 'power3.out',
+        delay: extraDelay || 0
+      });
+    });
+  }, { threshold: 0.05 });
+  obs.observe(el);
+  if (pageId) _registerObs(pageId, obs);
+}
+
+/* ─── SCROLL ANIMATIONS ─── */
+function initScrollAnimations(heroDelay) {
+  /* Determine which page is currently active */
+  const activePage = document.querySelector('.page.active');
+  const pageId = activePage ? activePage.id.replace('page-', '') : null;
+
+  /* ── 1. SPLIT-TEXT headings (.anim-heading) ── */
+  const scope = activePage || document;
+  scope.querySelectorAll('.anim-heading').forEach(el => {
+    if (el._stInit) return;
+    el._stInit = true;
+    const isHero = el.classList.contains('hero-title') || el.classList.contains('page-hero-title');
+    const inFooter = !!el.closest('.sbd-footer-wrapper, .cinematic-footer');
+    const delay = isHero && heroDelay ? heroDelay : inFooter ? 0.75 : 0;
+    animateSplitText(el, pageId, delay);
+  });
+
+  /* ── 2. Generic reveal (.reveal) ── */
+  scope.querySelectorAll('.reveal').forEach(el => {
+    if (el.classList.contains('anim-heading')) return;
+    if (el._revealInit) return;
+    el._revealInit = true;
+    animateFadeUp(el, pageId, 28, 1.0);
+  });
+
+  /* ── 3. Generic fade (.anim-fade) ── */
+  scope.querySelectorAll('.anim-fade').forEach(el => {
+    if (el._fadeInit) return;
+    el._fadeInit = true;
+    const inFooter = !!el.closest('.sbd-footer-wrapper, .cinematic-footer');
+    animateFadeUp(el, pageId, 24, 1.5, inFooter ? 0.75 : 0);
+  });
+
+  /* ── 4. Staggered children (.anim-stagger) ── */
+  scope.querySelectorAll('.anim-stagger').forEach(parent => {
+    if (parent._staggerInit) return;
+    parent._staggerInit = true;
+    const children = Array.from(parent.children);
+    gsap.set(children, { opacity: 0, y: 32 });
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        obs.unobserve(parent);
+        gsap.to(children, { opacity: 1, y: 0, duration: 1.0, ease: 'power3.out', stagger: 0.12 });
+      });
+    }, { threshold: 0.05 });
+    obs.observe(parent);
+    if (pageId) _registerObs(pageId, obs);
+  });
+
+  /* ── 5. Counters (.stat-num[data-target]) ── */
+  scope.querySelectorAll('.stat-num[data-target]').forEach(el => {
     if (el._counted) return;
     el._counted = true;
     const target = parseInt(el.dataset.target);
-    ScrollTrigger.create({
-      trigger: el, start:'top 85%',
-      onEnter: () => {
-        const suffix = el.dataset.suffix || '';
-        gsap.to({ val:0 }, {
-          val: target, duration:1.8, ease:'power2.out',
+    const suffix = el.dataset.suffix || '';
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        obs.unobserve(el);
+        gsap.to({ val: 0 }, {
+          val: target, duration: 1.8, ease: 'power2.out',
           onUpdate: function() { el.textContent = Math.round(this.targets()[0].val) + suffix; },
           onComplete: () => { el.textContent = target + suffix; }
         });
-      }
-    });
+      });
+    }, { threshold: 0.1 });
+    obs.observe(el);
+    if (pageId) _registerObs(pageId, obs);
+  });
+
+  /* ── 6. Legacy [data-count] counters ── */
+  scope.querySelectorAll('[data-count]').forEach(el => {
+    if (el._oldCounted) return;
+    el._oldCounted = true;
+    const target = parseInt(el.dataset.count);
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        obs.unobserve(el);
+        gsap.to({ val: 0 }, {
+          val: target, duration: 1.8, ease: 'power2.out',
+          onUpdate: function() {
+            const v = Math.round(this.targets()[0].val);
+            el.textContent = v + (v >= target && target > 50 ? '+' : '');
+          },
+          onComplete: () => { el.textContent = target + (target > 50 ? '+' : ''); }
+        });
+      });
+    }, { threshold: 0.1 });
+    obs.observe(el);
+    if (pageId) _registerObs(pageId, obs);
   });
 }
 
