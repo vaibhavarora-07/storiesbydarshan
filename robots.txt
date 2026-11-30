@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # Sitemap
-Sitemap: https://storiesbydarshan.vercel.app/sitemap.xml
+Sitemap: https://storiesbydarshanindia.vercel.app/sitemap.xml
