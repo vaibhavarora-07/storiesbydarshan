@@ -3152,3 +3152,50 @@ footer.site-footer {
   .reveal { opacity: 1 !important; transform: none !important; }
 }
 /* </style> */
+
+/* ═══════════════════════════════════════════════
+   CUSTOM CURSOR
+   ═══════════════════════════════════════════════ */
+
+.ds-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  pointer-events: none;
+  z-index: 999999;
+  transform: translate3d(-100px, -100px, 0);
+  mix-blend-mode: difference;
+  will-change: transform;
+  opacity: 0;
+  transition:
+    width  0.32s cubic-bezier(0.2, 0.8, 0.2, 1),
+    height 0.32s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background 0.28s ease,
+    border  0.28s ease,
+    opacity 0.3s ease;
+}
+
+/* Show once mouse has moved */
+.ds-cursor.is-active {
+  opacity: 1;
+}
+
+/* Expand to ring on hover over interactive elements */
+.ds-cursor.is-hovered {
+  width: 60px;
+  height: 60px;
+  background: transparent;
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+}
+
+/* Hide on touch / no-hover devices */
+@media (hover: none), (pointer: coarse) {
+  .ds-cursor { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ds-cursor { display: none !important; }
+}
